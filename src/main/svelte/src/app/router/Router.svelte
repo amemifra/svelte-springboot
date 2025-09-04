@@ -1,5 +1,5 @@
 <script>
-  import { hash } from '../store/route'
+  import { hash } from './store'
   import Homepage from '../pages/Homepage.svelte';
   import Notfound from '../pages/Notfound.svelte';
 
@@ -8,6 +8,9 @@
   hash.subscribe(val => {
     switch(val) {
       case '':
+        route = Homepage;
+        break;
+      case 'home':
         route = Homepage;
         break;
       default:

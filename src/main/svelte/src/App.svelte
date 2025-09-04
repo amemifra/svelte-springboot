@@ -1,5 +1,5 @@
 <script>
-	import Router from './app/routing/Router.svelte';
+	import Router from './app/router/Router.svelte';
 	import Sidenav from './app/component/Sidenav.svelte';
 </script>
 
