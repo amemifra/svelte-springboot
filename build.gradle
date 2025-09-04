@@ -1,0 +1,39 @@
+plugins {
+    id 'com.github.node-gradle.node' version 'latest.release'
+    id 'org.springframework.boot' version '3.5.5'
+    id 'io.spring.dependency-management' version '1.1.7'
+    id 'java'
+}
+
+version = '0.0.1-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+node {
+    version = '20.19.4'
+    download = true
+    nodeProjectDir = file("${project.projectDir}/src/main/svelte")
+}
+
+tasks.register('npmRunBuild', NpmTask) {
+    npmCommand = ['run', 'build']
+    args = ['--verbose']
+
+    dependsOn npmInstall
+}
+
+processResources {
+    dependsOn('npmRunBuild')
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    runtimeOnly 'com.h2database:h2'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
+
+description = 'Spring Boot Based Svelte SPA Applicaiton'
