@@ -28,8 +28,6 @@ tasks.register('npmRunBuild', NpmTask) {
 tasks.register('copySvelteBuild', Copy) {
     from file("${project.projectDir}/src/main/svelte/bundle.js")
     into file("${project.projectDir}/src/main/resources/static/")
-    from file("${project.projectDir}/src/main/svelte/bundle.js.map")
-    into file("${project.projectDir}/src/main/resources/static/")
     from file("${project.projectDir}/src/main/svelte/bundle.css")
     into file("${project.projectDir}/src/main/resources/static/")
 
