@@ -1,5 +1,5 @@
 <script>
-  import { hash } from '../services/route.serv'
+  import { hash } from '../store/route'
   import Homepage from '../pages/Homepage.svelte';
   import Notfound from '../pages/Notfound.svelte';
 

@@ -6,6 +6,7 @@ plugins {
 }
 
 version = '0.0.1-SNAPSHOT'
+group = 'org.example'
 
 repositories {
     mavenCentral()
@@ -18,14 +19,26 @@ node {
 }
 
 tasks.register('npmRunBuild', NpmTask) {
-    npmCommand = ['run', 'build']
+    npmCommand = ['run', 'java']
     args = ['--verbose']
 
     dependsOn npmInstall
 }
 
+tasks.register('copySvelteBuild', Copy) {
+    from file("${project.projectDir}/src/main/svelte/bundle.js")
+    into file("${project.projectDir}/src/main/resources/static/")
+    from file("${project.projectDir}/src/main/svelte/bundle.js.map")
+    into file("${project.projectDir}/src/main/resources/static/")
+    from file("${project.projectDir}/src/main/svelte/bundle.css")
+    into file("${project.projectDir}/src/main/resources/static/")
+
+    dependsOn 'npmRunBuild'
+}
+
 processResources {
-    dependsOn('npmRunBuild')
+    dependsOn 'npmRunBuild'
+    dependsOn 'copySvelteBuild'
 }
 
 dependencies {

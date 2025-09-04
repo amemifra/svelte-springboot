@@ -6,13 +6,13 @@
     "rollup": "^1.10.1",
     "rollup-plugin-commonjs": "^9.3.4",
     "rollup-plugin-node-resolve": "^4.2.3",
-    "rollup-plugin-svelte": "^5.0.3",
+    "rollup-plugin-svelte": "^6.1.1",
     "rollup-plugin-terser": "^4.0.4",
     "sirv-cli": "^0.3.1",
     "svelte": "^3.0.0"
   },
   "scripts": {
     "java:dev": "rollup -c -w",
-    "build": "rollup -c"
+    "java": "rollup -c"
   }
 }

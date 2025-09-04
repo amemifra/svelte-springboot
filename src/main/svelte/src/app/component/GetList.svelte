@@ -1,5 +1,11 @@
 <script>
-  let promise = getList();
+  import {onMount} from "svelte";
+
+  let promise;
+  
+  onMount(async () => {
+    promise = await getList();
+  });
 
   async function getList() {
     const res = await fetch(`list`);
@@ -16,9 +22,11 @@
 {#await promise}
 	<p>...waiting</p>
 {:then response}
-	{#each response as element}
-	  <p>The number is {element}</p>
-	{/each}
+  {#if response}
+    {#each response as element}
+      <p>The number is {element}</p>
+    {/each}
+  {/if}
 {:catch error}
 	<p style="color: red">{error.message}</p>
 {/await}

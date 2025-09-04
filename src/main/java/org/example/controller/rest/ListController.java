@@ -1,4 +1,4 @@
-package tech.worldwild.application.controller.rest;
+package org.example.controller.rest;
 
 import java.util.List;
 
