@@ -3,15 +3,15 @@
   import Homepage from '../pages/Homepage.svelte';
   import Notfound from '../pages/Notfound.svelte';
 
-  let value = Notfound;
+  let route;
 
-  hash.subscribe( valu => {
-    switch(valu) {
+  hash.subscribe(val => {
+    switch(val) {
       case '':
-        value = Homepage;
+        route = Homepage;
         break;
       default:
-        value = Notfound;
+        route = Notfound;
     }
   });
 </script>
@@ -26,5 +26,5 @@
 </style>
 
 <main>
-  <svelte:component this={value}/>
+  <svelte:component this={route}/>
 </main>
