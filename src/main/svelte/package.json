@@ -13,6 +13,6 @@
   },
   "scripts": {
     "java:dev": "rollup -c -w",
-    "java": "rollup -c"
+    "build": "rollup -c"
   }
 }

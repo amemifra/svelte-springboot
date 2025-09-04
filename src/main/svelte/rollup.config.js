@@ -11,7 +11,7 @@ export default {
 		sourcemap: true,
 		format: 'iife',
 		name: 'app',
-		file: '../src/main/resources/static/bundle.js'
+		file: '../resources/static/bundle.js'
 	},
 	plugins: [
 		svelte({
@@ -20,7 +20,7 @@ export default {
 			// we'll extract any component CSS out into
 			// a separate file — better for performance
 			css: css => {
-				css.write('../src/main/resources/static/bundle.css');
+				css.write('../resources/static/bundle.css');
 			}
 		}),
 
